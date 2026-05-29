@@ -1,0 +1,94 @@
+.time-display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 0 16px;
+  position: relative;
+  user-select: none;
+}
+
+.time-display__digits {
+  display: flex;
+  align-items: baseline;
+  gap: 0;
+  font-family: var(--font-mono);
+  font-weight: 300;
+  color: var(--ink-deep);
+  letter-spacing: -0.02em;
+  transition: color var(--t-mid) ease;
+  line-height: 1;
+}
+
+/* Size variants */
+.time-display--large .time-display__digits {
+  font-size: clamp(64px, 16vw, 96px);
+}
+
+.time-display--medium .time-display__digits {
+  font-size: clamp(28px, 6vw, 38px);
+}
+
+/* Digit groups */
+.digit-group {
+  display: inline-block;
+  min-width: 2ch;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+  transition: color var(--t-fast) ease;
+}
+
+.digit-group--cs {
+  font-size: 0.52em;
+  color: var(--ink-light);
+  min-width: 1.8ch;
+  font-weight: 400;
+  transition: color var(--t-fast) ease;
+}
+
+/* Separators */
+.digit-sep {
+  color: var(--ink-faint);
+  padding: 0 1px;
+  font-weight: 300;
+}
+
+.digit-sep--small {
+  font-size: 0.7em;
+  padding: 0;
+  color: var(--ink-faint);
+}
+
+/* Running state */
+.time-display--running .time-display__digits {
+  color: var(--ink-deep);
+}
+
+.time-display--running .digit-group--cs {
+  color: var(--brass);
+  animation: csFlicker 0.1s ease infinite alternate;
+}
+
+@keyframes csFlicker {
+  from { opacity: 0.85; }
+  to   { opacity: 1; }
+}
+
+/* Danger (timer low) */
+.time-display--danger .time-display__digits {
+  color: var(--danger);
+}
+
+.time-display--danger .digit-group--cs {
+  color: var(--danger);
+}
+
+/* Pulse (finished) */
+.time-display--pulse .time-display__digits {
+  animation: finishedPulse 0.6s ease infinite alternate;
+}
+
+@keyframes finishedPulse {
+  from { opacity: 1; }
+  to   { opacity: 0.3; }
+}

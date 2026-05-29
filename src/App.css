@@ -1,0 +1,203 @@
+.app {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+}
+
+/* ===== CORNER MARKS ===== */
+.app__corner {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  border-color: var(--paper-shadow);
+  border-style: solid;
+  opacity: 0.5;
+}
+.app__corner--tl { top: 20px; left: 20px;  border-width: 1px 0 0 1px; }
+.app__corner--tr { top: 20px; right: 20px; border-width: 1px 1px 0 0; }
+.app__corner--bl { bottom: 20px; left: 20px;  border-width: 0 0 1px 1px; }
+.app__corner--br { bottom: 20px; right: 20px; border-width: 0 1px 1px 0; }
+
+/* ===== CARD ===== */
+.app__inner {
+  width: 100%;
+  max-width: 420px;
+  background: #faf7f0;
+  border: 1px solid var(--parchment);
+  border-radius: var(--r-xl);
+  box-shadow:
+    0 1px 0 #fff inset,
+    0 2px 4px rgba(0,0,0,0.04),
+    0 8px 32px rgba(0,0,0,0.08),
+    0 24px 64px rgba(0,0,0,0.06);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== HEADER ===== */
+.app__header {
+  text-align: center;
+  padding: 28px 24px 20px;
+  border-bottom: 1px solid var(--cream-dark);
+  background: linear-gradient(180deg, #fff 0%, #faf7f0 100%);
+}
+
+.app__brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.app__brand-glyph {
+  font-size: 22px;
+  color: var(--brass);
+  line-height: 1;
+  animation: brandSpin 20s linear infinite;
+  display: inline-block;
+}
+
+@keyframes brandSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.app__title {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--ink-deep);
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+
+.app__subtitle {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--ink-faint);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* ===== TAB BAR ===== */
+.tab-bar {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--cream-dark);
+  border-bottom: 1px solid var(--parchment);
+  padding: 4px;
+  gap: 0;
+}
+
+.tab-bar__indicator {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  height: calc(100% - 8px);
+  background: #faf7f0;
+  border-radius: var(--r-md);
+  border: 1px solid var(--parchment);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  transition: transform 0.3s var(--ease-spring);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.tab-btn {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: none;
+  border: none;
+  padding: 10px 16px;
+  cursor: pointer;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  border-radius: var(--r-md);
+  transition: color var(--t-mid) ease;
+}
+
+.tab-btn--active {
+  color: var(--ink-deep);
+  font-weight: 700;
+}
+
+.tab-btn__glyph {
+  font-size: 16px;
+  line-height: 1;
+}
+
+/* ===== PANEL AREA ===== */
+.app__panel {
+  padding: 24px 24px 20px;
+  min-height: 400px;
+}
+
+/* ===== FOOTER ===== */
+.app__footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 24px;
+  border-top: 1px solid var(--cream-dark);
+  background: linear-gradient(180deg, #faf7f0 0%, #f5f0e6 100%);
+}
+
+.app__footer-line {
+  flex: 1;
+  height: 1px;
+  background: var(--parchment);
+}
+
+.app__footer-text {
+  font-family: var(--font-ui);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 460px) {
+  .app {
+    padding: 0;
+    align-items: stretch;
+  }
+
+  .app__inner {
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    max-width: 100%;
+    min-height: 100vh;
+  }
+
+  .app__corner { display: none; }
+
+  .app__panel {
+    padding: 20px 16px 16px;
+  }
+
+  .timer-panel__face {
+    width: 220px;
+    height: 220px;
+  }
+}
